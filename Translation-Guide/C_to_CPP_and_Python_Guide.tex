@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{report}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+
+% Colors
+\definecolor{PrimaryBlue}{HTML}{1E3A8A}
+\definecolor{AccentTeal}{HTML}{0F766E}
+\definecolor{WarnAmber}{HTML}{B45309}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{CodeBorder}{HTML}{CBD5E1}
+\definecolor{CommentGreen}{HTML}{15803D}
+\definecolor{KeywordBlue}{HTML}{1D4ED8}
+\definecolor{StringPurple}{HTML}{7E22CE}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=PrimaryBlue,
+    urlcolor=AccentTeal,
+    pdftitle={C to C++ and Python: Translation to Transformation Guide},
+    pdfauthor={HYDRA-BD}
+}
+
+% Page headers & footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\leftmark}
+\fancyhead[R]{\small\color{gray}C $\rightarrow$ C++ \& Python Guide}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Chapter & section styling
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{PrimaryBlue}}
+  {\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{AccentTeal}}
+  {\thesection}{1em}{}
+
+% Callout boxes
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{tipbox}[1][Transformation Tip]{
+  colback=teal!5!white,
+  colframe=AccentTeal,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+\newtcolorbox{warnbox}[1][Watch Out!]{
+  colback=orange!6!white,
+  colframe=WarnAmber,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+% Code listing styles
+\lstdefinestyle{commoncode}{
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{CodeBorder},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=4,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  keywordstyle=\color{KeywordBlue}\bfseries,
+  commentstyle=\color{CommentGreen}\itshape,
+  stringstyle=\color{StringPurple},
+  xleftmargin=12pt,
+  framexleftmargin=8pt
+}
+\lstdefinestyle{clang}{style=commoncode,language=C}
+\lstdefinestyle{cpplang}{style=commoncode,language=C++}
+\lstdefinestyle{pylang}{style=commoncode,language=Python}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+{\Huge\bfseries\color{PrimaryBlue} C to C++ and Python:\\[0.4em] Translation to Transformation\par}
+\vspace{1cm}
+{\Large\color{AccentTeal} A Practical Comparative Handbook for the 121-Topic Curriculum\par}
+\vspace{1.8cm}
+
+\begin{tcolorbox}[colback=CodeBg,colframe=PrimaryBlue,width=0.9\textwidth,arc=4pt]
+\centering
+\large
+\textbf{From Procedural Foundations to Modern Idioms}\\[0.6em]
+\normalsize
+Covers I/O, Escape Sequences, ASCII \& Base Conversions, Math, Conditionals, Loops, Number Theory, Series, 21 Pattern Families, 1D/2D Arrays, Matrices, and String Processing (Topics 2--197).
+\end{tcolorbox}
+
+\vfill
+{\large Repository: \texttt{HYDRA-BD/C-to-C-and-Python-Translation-to-Transformation}\par}
+\vspace{0.5cm}
+{\normalsize Compiled Reference Edition\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\chapter{The Two-Stage Mindset: Translation vs.\ Transformation}
+% ============================================================================
+
+Every folder in this repository begins with working \textbf{C} code and pairs it with empty \texttt{.cpp} and \texttt{.py} files. To get the maximum learning value out of all 221 programs, tackle each topic in \textbf{two deliberate stages}:
+
+\begin{enumerate}[leftmargin=*,itemsep=6pt]
+  \item \textbf{Stage 1 --- Direct Translation (Syntax Mapping):}
+  Keep the exact algorithm, loop bounds, and control flow of the C program, changing only language syntax (\texttt{printf}/\texttt{scanf} $\rightarrow$ \texttt{std::cout}/\texttt{std::cin} or \texttt{print}/\texttt{input}). This builds muscle memory for types, headers, indentation, and I/O.
+  \item \textbf{Stage 2 --- Idiomatic Transformation (Language Mastery):}
+  Refactor the translated program to think \emph{natively} in C++ and Python:
+  \begin{itemize}
+    \item \textbf{Modern C++ (C++17+):} Replace \texttt{char[]} buffers and \texttt{gets()} with \texttt{std::string} and \texttt{std::getline()}; replace fixed arrays with \texttt{std::vector}; use \texttt{<algorithm>} (\texttt{std::reverse}, \texttt{std::swap}, \texttt{std::max\_element}) and range-based \texttt{for} loops.
+    \item \textbf{Pythonic Python 3:} Replace manual counters and temporary swap variables with \texttt{f-strings}, tuple unpacking (\texttt{a, b = b, a}), slicing (\texttt{s[::-1]}), list comprehensions, and built-ins (\texttt{sum}, \texttt{min}, \texttt{max}, \texttt{zip}, \texttt{enumerate}).
+  \end{itemize}
+\end{enumerate}
+
+\section{Build \& Execution Commands}
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Language} & \textbf{Recommended Command} & \textbf{Notes} \\
+\midrule
+C & \texttt{gcc -Wall -Wextra file.c -o app.exe \&\& ./app.exe} & Link math on Linux with \texttt{-lm} \\
+C++ & \texttt{g++ -std=c++17 -Wall -Wextra file.cpp -o app.exe \&\& ./app.exe} & Enables C++17 \texttt{std::gcd}, etc. \\
+Python & \texttt{python file.py} & Interpreted; Python 3.10+ for \texttt{match} \\
+\bottomrule
+\end{tabular}
+\caption{Standard compilation and execution commands for local practice.}
+\end{table}
+
+% ============================================================================
+\chapter{Input, Output \& Escape Sequences (Topics 2--21)}
+% ============================================================================
+
+\section{Console I/O Mapping}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\textbf{Operation} & \textbf{C (\texttt{<stdio.h>})} & \textbf{C++ (\texttt{<iostream>})} & \textbf{Python 3} \\
+\midrule
+\endhead
+Print string & \texttt{printf("Hi\textbackslash n");} & \texttt{std::cout << "Hi\textbackslash n";} & \texttt{print("Hi")} \\
+Formatted float & \texttt{printf("\%.2f", x);} & \texttt{std::cout << std::fixed << std::setprecision(2) << x;} & \texttt{print(f"\{x:.2f\}")} \\
+Read int / float & \texttt{scanf("\%d \%f", \&a, \&b);} & \texttt{std::cin >> a >> b;} & \texttt{a, b = map(float, input().split())} \\
+Single char & \texttt{c = getchar(); putchar(c);} & \texttt{c = std::cin.get(); std::cout.put(c);} & \texttt{c = input()[0]} (or \texttt{sys.stdin.read(1)}) \\
+Full line (safe) & \texttt{fgets(s, sizeof s, stdin);} & \texttt{std::getline(std::cin, s);} & \texttt{s = input()} \\
+\bottomrule
+\end{longtable}
+
+\begin{warnbox}[Never Use \texttt{gets()} in C++ or Modern C]
+Several C lessons (e.g.\ Topic 20 and Topic 196) use \texttt{gets(str)}. \texttt{gets()} was \textbf{removed} from C11 and C++14 because it causes buffer overflows.
+\begin{itemize}
+  \item \textbf{C++:} Always use \texttt{std::getline(std::cin, str)}.
+  \item \textbf{Python:} Always use \texttt{str\_val = input()}.
+  \item \textbf{Mixing \texttt{cin >> x} and \texttt{getline}:} \texttt{cin >> x} leaves the trailing \texttt{'\textbackslash n'} in the buffer! Always call \texttt{std::cin.ignore(std::numeric\_limits<std::streamsize>::max(), '\textbackslash n');} (or \texttt{std::cin >> std::ws}) before \texttt{std::getline}.
+\end{itemize}
+\end{warnbox}
+
+\section{Escape Sequences \& \texttt{sizeof} (Topics 3--11, 21)}
+Escape sequences (\texttt{\textbackslash a}, \texttt{\textbackslash b}, \texttt{\textbackslash f}, \texttt{\textbackslash n}, \texttt{\textbackslash r}, \texttt{\textbackslash t}, \texttt{\textbackslash v}) behave identically in C, C++, and Python string literals.
+\begin{itemize}
+  \item \textbf{Null character \texttt{\textbackslash 0}:} Crucial in C because C-strings stop at \texttt{'\textbackslash 0'}. In C++ (\texttt{std::string}) and Python (\texttt{str}), strings track their own length and \texttt{'\textbackslash 0'} is just another character inside the string.
+  \item \textbf{\texttt{sizeof(type)}:} Works identically in C and C++. Python has no compile-time \texttt{sizeof}; \texttt{sys.getsizeof(obj)} measures heap object size in bytes (including Python object overhead, e.g., 28 bytes for an \texttt{int}).
+\end{itemize}
+
+\section{Example: Topic 2 --- Use of \texttt{getchar}}
+\noindent\textbf{C (\texttt{2Getchar.c}):}
+\begin{lstlisting}[style=clang]
+#include <stdio.h>
+int main() {
+    printf("Use of Getchar");
+    getchar();
+    return 0;
+}
+\end{lstlisting}
+\noindent\textbf{C++ Transformation:}
+\begin{lstlisting}[style=cpplang]
+#include <iostream>
+int main() {
+    std::cout << "Use of Getchar\n";
+    std::cin.get();
+    return 0;
+}
+\end{lstlisting}
+\noindent\textbf{Python Transformation:}
+\begin{lstlisting}[style=pylang]
+print("Use of Getchar", end="")
+input()  # Pauses until Enter is pressed
+\end{lstlisting}
+
+% ============================================================================
+\chapter{Types, ASCII, Case \& Number Bases (Topics 22--30)}
+% ============================================================================
+
+\section{Type System Differences}
+\begin{itemize}
+  \item \textbf{Integer Division:} In C and C++, \texttt{5 / 2} evaluates to \texttt{2}. In Python 3, \texttt{5 / 2} evaluates to \texttt{2.5} (\texttt{float}); use \texttt{5 // 2} for integer floor division!
+  \item \textbf{Integer Overflow:} C/C++ \texttt{int} overflows (32-bit, $\approx \pm 2.14 \times 10^9$); use \texttt{long long} for factorials and large sums (Topic 100, 132). Python \texttt{int} has \textbf{arbitrary precision} and never overflows.
+  \item \textbf{Characters:} C/C++ \texttt{char} is an integer type (you can add/subtract \texttt{32} directly). Python has \textbf{no separate \texttt{char} type}---a single character is a \texttt{str} of length 1.
+\end{itemize}
+
+\section{ASCII \& Case Conversion (Topics 22--27)}
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Task} & \textbf{C} & \textbf{C++ (Idiomatic)} & \textbf{Python (Idiomatic)} \\
+\midrule
+ASCII $\rightarrow$ Char & \texttt{printf("\%c", n);} & \texttt{std::cout << static\_cast<char>(n);} & \texttt{chr(n)} \\
+Char $\rightarrow$ ASCII & \texttt{printf("\%d", ch);} & \texttt{std::cout << static\_cast<int>(ch);} & \texttt{ord(ch)} \\
+Manual upper & \texttt{ch - 32} & \texttt{ch - 32} & \texttt{chr(ord(ch) - 32)} \\
+Library upper & \texttt{toupper(ch)} & \texttt{std::toupper(static\_cast<unsigned char>(ch))} & \texttt{ch.upper()} \\
+Library lower & \texttt{tolower(ch)} & \texttt{std::tolower(static\_cast<unsigned char>(ch))} & \texttt{ch.lower()} \\
+\bottomrule
+\end{tabular}
+\caption{Character and ASCII transformations across C, C++, and Python.}
+\end{table}
+
+\section{Decimal, Octal \& Hexadecimal Conversions (Topics 28--30)}
+\begin{itemize}
+  \item \textbf{C:} Format specifiers \texttt{\%d}, \texttt{\%o}, \texttt{\%x}, \texttt{\%X}.
+  \item \textbf{C++:} Stream manipulators from \texttt{<iostream>} (note: they are sticky until reset with \texttt{std::dec}):
+  \begin{lstlisting}[style=cpplang]
+int n = 255;
+std::cout << std::oct << n << " " << std::hex << std::uppercase << n << std::dec << "\n";
+  \end{lstlisting}
+  \item \textbf{Python:} Built-ins \texttt{oct(n)}, \texttt{hex(n)}, or clean f-string formatting (no \texttt{0o}/\texttt{0x} prefix):
+  \begin{lstlisting}[style=pylang]
+n = 255
+print(f"Octal: {n:o}, Hex: {n:x}, Upper Hex: {n:X}")
+# Converting back from base string to decimal:
+val = int("ff", 16)  # 255
+  \end{lstlisting}
+\end{itemize}
+
+% ============================================================================
+\chapter{Arithmetic, Math Library \& Operators (Topics 34--64)}
+% ============================================================================
+
+\section{Math Functions (\texttt{<math.h>} $\rightarrow$ \texttt{<cmath>} $\rightarrow$ \texttt{math})}
+\begin{itemize}
+  \item \textbf{Headers:} Include \texttt{<cmath>} (and \texttt{<cstdlib>} for integer \texttt{std::abs}) in C++. In Python, \texttt{abs()} and \texttt{pow()} are built-in; import \texttt{math} for \texttt{math.sqrt()}, \texttt{math.pi}, and \texttt{math.isqrt()}.
+  \item \textbf{Exponentiation:} C/C++ lack an exponent operator---use \texttt{std::pow(x, y)}. Python has the native \texttt{**} operator (\texttt{x ** y}).
+  \item \textbf{Quadratic Roots (Topic 53):} When $b^2 - 4ac < 0$, Python natively supports complex numbers with \texttt{cmath.sqrt(d)}, whereas C/C++ require checking \texttt{d >= 0} first or using \texttt{std::complex<double>}.
+\end{itemize}
+
+\section{Swapping \& Unary Operators (Topics 51--52, 64)}
+\begin{itemize}
+  \item \textbf{Swapping:}
+  \begin{itemize}
+    \item C: \texttt{temp = a; a = b; b = temp;}
+    \item C++: \texttt{std::swap(a, b);} (from \texttt{<utility>})
+    \item Python: \texttt{a, b = b, a} (tuple unpacking---no temporary variable needed!)
+  \end{itemize}
+  \item \textbf{Unary \texttt{++} and \texttt{--}:} Present in C and C++ (prefix \texttt{++i} vs postfix \texttt{i++}). \textbf{Python does NOT have \texttt{++} or \texttt{--}!} Writing \texttt{++i} in Python is parsed as \texttt{+(+i)} and does nothing. Always write \texttt{i += 1} or \texttt{i -= 1}.
+\end{itemize}
+
+% ============================================================================
+\chapter{Conditionals \& Control Flow (Topics 66--97)}
+% ============================================================================
+
+\section{Logical Operators \& Chained Comparisons}
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Concept} & \textbf{C / C++} & \textbf{Python} \\
+\midrule
+AND / OR / NOT & \texttt{\&\&}, \texttt{||}, \texttt{!} & \texttt{and}, \texttt{or}, \texttt{not} \\
+Range check & \texttt{x >= 'a' \&\& x <= 'z'} & \texttt{'a' <= x <= 'z'} (chained!) \\
+Else-if ladder & \texttt{else if (...)} & \texttt{elif ...:} \\
+Ternary operator & \texttt{(a > b) ? a : b} & \texttt{a if a > b else b} \\
+\bottomrule
+\end{tabular}
+\caption{Conditionals and operator mapping.}
+\end{table}
+
+\section{Transforming \texttt{switch-case} (Topics 90--95)}
+\begin{itemize}
+  \item \textbf{C++:} Identical to C. Remember to include \texttt{break;} after every \texttt{case} unless intentional fallthrough is desired (in C++17, annotate intentional fallthrough with \texttt{[[fallthrough]];}).
+  \item \textbf{Python:} Prior to Python 3.10, use \texttt{if / elif / else} or a dictionary dispatch map. From Python 3.10+, use structural \texttt{match / case} (which does \textbf{not} fall through, so no \texttt{break} is needed):
+\end{itemize}
+\begin{lstlisting}[style=pylang]
+op = input("Enter operator (+, -, *, /): ")
+a, b = map(float, input("Enter two numbers: ").split())
+match op:
+    case "+": print(a + b)
+    case "-": print(a - b)
+    case "*": print(a * b)
+    case "/": print(a / b if b != 0 else "Division by zero")
+    case _:   print("Invalid operator")
+\end{lstlisting}
+
+% ============================================================================
+\chapter{Loops, Number Theory, Series \& Patterns (Topics 99--163)}
+% ============================================================================
+
+\section{Loop Translations}
+\begin{itemize}
+  \item \textbf{\texttt{for} loops:} C/C++ \texttt{for (int i = 1; i <= n; i++)} becomes \texttt{for i in range(1, n + 1):} in Python. Notice \texttt{range} excludes the upper bound!
+  \item \textbf{Reverse loops:} \texttt{for (int i = n; i >= 1; i--)} becomes \texttt{for i in range(n, 0, -1):}.
+  \item \textbf{\texttt{do-while} loops:} Supported in C and C++. Python has \textbf{no \texttt{do-while}}; transform it using an infinite loop with a trailing exit check:
+  \begin{lstlisting}[style=pylang]
+while True:
+    # loop body runs at least once
+    if not condition:
+        break
+  \end{lstlisting}
+\end{itemize}
+
+\section{Number Theory Idioms (Topics 100--140)}
+\begin{itemize}
+  \item \textbf{Digit Extraction (Reverse, Palindrome, Armstrong, Digit Count):}
+  In C/C++, \texttt{n /= 10} truncates toward zero. In Python, \textbf{you must use \texttt{n //= 10}}! Using \texttt{n /= 10} turns \texttt{n} into a float and breaks \texttt{n \% 10}.
+  \item \textbf{Pythonic Digit Shortcut:} While direct translation uses \texttt{while n > 0:}, idiomatic Python can also operate on strings: \texttt{str(n) == str(n)[::-1]} for palindrome, or \texttt{len(str(abs(n)))} for digit count.
+  \item \textbf{GCD \& LCM (Topic 107):} After practicing the Euclidean loop, note that C++17 offers \texttt{std::gcd(a, b)} / \texttt{std::lcm(a, b)} in \texttt{<numeric>}, and Python offers \texttt{math.gcd(a, b)} / \texttt{math.lcm(a, b)}.
+  \item \textbf{Prime Check (Topic 104):} Instead of looping up to \texttt{n - 1}, optimize in all three languages to \texttt{i * i <= n} (or \texttt{range(2, math.isqrt(n) + 1)} in Python).
+\end{itemize}
+
+\section{Pattern Printing Transformation (Topics 142--163)}
+C and C++ require nested \texttt{for} loops to print spaces and symbols. Python can translate those nested loops directly \emph{or} transform the inner loop using string multiplication:
+\begin{lstlisting}[style=pylang]
+# Topic 153: Star Pyramid of height n (Transformed)
+n = 5
+for i in range(1, n + 1):
+    print(" " * (n - i) + "*" * (2 * i - 1))
+\end{lstlisting}
+
+% ============================================================================
+\chapter{1D Arrays \& 2D Matrices (Topics 164--180)}
+% ============================================================================
+
+\section{From Fixed Arrays to Vectors and Lists}
+\begin{itemize}
+  \item \textbf{1D Array:}
+  \begin{itemize}
+    \item C: \texttt{int a[100];} (or non-portable VLA \texttt{int a[n];})
+    \item C++: \texttt{std::vector<int> a(n);} (safe, dynamic, knows \texttt{a.size()})
+    \item Python: \texttt{a = list(map(int, input().split()))}
+  \end{itemize}
+  \item \textbf{2D Matrix:}
+  \begin{itemize}
+    \item C++: \texttt{std::vector<std::vector<int>> mat(r, std::vector<int>(c, 0));}
+    \item Python: \texttt{mat = [[0] * c for \_ in range(r)]}
+  \end{itemize}
+\end{itemize}
+
+\begin{warnbox}[Python Shallow-Copy Matrix Trap]
+\textbf{Never} create a 2D list with \texttt{mat = [[0] * c] * r}! That duplicates references to the \emph{same} inner row list, so modifying \texttt{mat[0][1]} corrupts every row. Always use a list comprehension: \texttt{[[0] * c for \_ in range(r)]}.
+\end{warnbox}
+
+\section{Idiomatic Matrix \& Array Transformations}
+\begin{itemize}
+  \item \textbf{Sum / Min / Max (Topics 167--168):}
+  C++: \texttt{std::accumulate(a.begin(), a.end(), 0)} and \texttt{*std::max\_element(a.begin(), a.end())}.
+  Python: \texttt{sum(a)}, \texttt{min(a)}, \texttt{max(a)}.
+  \item \textbf{Matrix Transpose (Topic 178):}
+  Python one-liner: \texttt{transpose = [list(row) for row in zip(*mat)]}.
+  \item \textbf{Matrix Trace (Topic 179):}
+  Python one-liner: \texttt{trace = sum(mat[i][i] for i in range(n))}.
+\end{itemize}
+
+% ============================================================================
+\chapter{Strings \& Character Processing (Topics 182--197)}
+% ============================================================================
+
+\section{\texttt{<string.h>} to \texttt{std::string} and Python \texttt{str}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{Topic} & \textbf{C (\texttt{<string.h>})} & \textbf{C++ (\texttt{std::string})} & \textbf{Python (\texttt{str})} \\
+\midrule
+\endhead
+Length (185) & \texttt{strlen(s)} & \texttt{s.length()} / \texttt{s.size()} & \texttt{len(s)} \\
+Copy (187) & \texttt{strcpy(dst, src)} & \texttt{dst = src;} & \texttt{dst = src} \\
+Concat (188) & \texttt{strcat(a, b)} & \texttt{a += b;} & \texttt{a += b} \\
+Compare (190) & \texttt{strcmp(a, b) == 0} & \texttt{a == b} & \texttt{a == b} \\
+Reverse (191) & \texttt{strrev(s)} \textit{(non-std!)} & \texttt{std::reverse(s.begin(), s.end());} & \texttt{s[::-1]} \\
+Case (195) & \texttt{strupr(s)} / \texttt{strlwr(s)} \textit{(non-std!)} & \texttt{std::transform} + \texttt{::toupper} & \texttt{s.upper()} / \texttt{s.lower()} \\
+Swap (194) & Manual char-by-char loop & \texttt{std::swap(a, b);} & \texttt{a, b = b, a} \\
+\bottomrule
+\end{longtable}
+
+\begin{tipbox}[Python Strings Are Immutable]
+In C and C++, you can mutate a character in place (\texttt{s[0] = 'A'}). In Python, \texttt{str} is \textbf{immutable}---\texttt{s[0] = 'A'} raises a \texttt{TypeError}. Instead, build a new string using slicing (\texttt{'A' + s[1:]}), \texttt{"".join(...)}, or convert temporarily to a \texttt{list(s)}.
+\end{tipbox}
+
+\section{Case Study: Topic 196 --- Count Vowels, Consonants, Words, Digits \& Others}
+Notice two classic pitfalls in the original C source of Topic 196: it uses \texttt{gets(str)} and writes \texttt{else if (ch = ' ')} (assignment instead of \texttt{==}!). Here is the clean, bug-free transformation into modern C++ and Python:
+
+\noindent\textbf{C++ Transformation:}
+\begin{lstlisting}[style=cpplang]
+#include <cctype>
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string line;
+    std::cout << "Enter a line: ";
+    std::getline(std::cin, line);
+
+    int vowels = 0, consonants = 0, digits = 0, words = 0, others = 0;
+    bool in_word = false;
+
+    for (unsigned char ch : line) {
+        char lower = static_cast<char>(std::tolower(ch));
+        if (lower == 'a' || lower == 'e' || lower == 'i' || lower == 'o' || lower == 'u') {
+            ++vowels;
+        } else if (std::isalpha(ch)) {
+            ++consonants;
+        } else if (std::isdigit(ch)) {
+            ++digits;
+        } else if (!std::isspace(ch)) {
+            ++others;
+        }
+
+        if (std::isspace(ch)) {
+            in_word = false;
+        } else if (!in_word) {
+            in_word = true;
+            ++words;
+        }
+    }
+
+    std::cout << "Vowels: " << vowels << "\nConsonants: " << consonants
+              << "\nDigits: " << digits << "\nWords: " << words
+              << "\nOthers: " << others << "\n";
+    return 0;
+}
+\end{lstlisting}
+
+\noindent\textbf{Python Transformation:}
+\begin{lstlisting}[style=pylang]
+line = input("Enter a line: ")
+vowel_set = set("aeiouAEIOU")
+
+vowels = sum(1 for ch in line if ch in vowel_set)
+consonants = sum(1 for ch in line if ch.isalpha() and ch not in vowel_set)
+digits = sum(1 for ch in line if ch.isdigit())
+others = sum(1 for ch in line if not ch.isalnum() and not ch.isspace())
+words = len(line.split())
+
+print(f"Vowels: {vowels}\nConsonants: {consonants}\nDigits: {digits}")
+print(f"Words: {words}\nOthers: {others}")
+\end{lstlisting}
+
+% ============================================================================
+\chapter{Common Pitfalls \& Master Cheat Sheet}
+% ============================================================================
+
+\section{Top 8 Translation Traps to Avoid}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+  \item \textbf{\texttt{=} vs \texttt{==}:} C/C++ allow \texttt{if (x = 5)} silently (compile with \texttt{-Wall} to catch it). Python raises a \texttt{SyntaxError}.
+  \item \textbf{Integer division in Python:} \texttt{a / b} returns a \texttt{float}; use \texttt{a // b} for integer division.
+  \item \textbf{Uninitialized variables:} C/C++ local primitives contain garbage if uninitialized. Initialize explicitly (\texttt{int sum = 0;}).
+  \item \textbf{Non-standard C extensions:} \texttt{strrev()}, \texttt{strupr()}, \texttt{strlwr()}, and \texttt{conio.h} (\texttt{getch()}) only work on specific compilers (MinGW/MSVC). Always replace them with standard C++ (\texttt{<algorithm>}) and Python methods.
+  \item \textbf{Missing \texttt{cin.ignore()}:} Switching from \texttt{cin >> n} to \texttt{std::getline} skips input unless you clear the newline.
+  \item \textbf{Signed \texttt{char} in \texttt{<cctype>}:} Always cast \texttt{char} to \texttt{unsigned char} before passing to \texttt{std::isalpha}, \texttt{std::isdigit}, or \texttt{std::tolower}.
+  \item \textbf{No \texttt{++} / \texttt{--} in Python:} Use \texttt{i += 1} and \texttt{i -= 1}.
+  \item \textbf{2D List aliasing in Python:} Use \texttt{[[0] * c for \_ in range(r)]}, never \texttt{[[0] * c] * r}.
+\end{enumerate}
+
+\section{Daily Workflow Checklist for Every Folder}
+\begin{tcolorbox}[colback=CodeBg,colframe=PrimaryBlue,title=3-Step Routine per Topic]
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Read the \texttt{.c} file:} Understand the logic, edge cases, and any non-standard calls (\texttt{gets}, \texttt{strrev}).
+  \item \textbf{Write the \texttt{.cpp} file:} Translate first if needed, then transform using \texttt{std::string}, \texttt{std::vector}, \texttt{<cmath>}, and \texttt{<algorithm>}. Compile with \texttt{-std=c++17 -Wall -Wextra}.
+  \item \textbf{Write the \texttt{.py} file:} Replace C loops/buffers with \texttt{f-strings}, slicing, \texttt{//}, comprehensions, and built-in functions. Test edge cases!
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}

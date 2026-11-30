@@ -1,0 +1,34 @@
+# Compiled C / C++ binaries and objects
+*.exe
+*.out
+*.o
+*.obj
+*.bin
+*.pdb
+*.ilk
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# LaTeX build artifacts (keep .tex and .pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
